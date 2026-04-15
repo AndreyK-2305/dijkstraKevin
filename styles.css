@@ -1,0 +1,288 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1b33;
+  --panel2:#0c162b;
+  --text:#e7eefc;
+  --muted:#a6b4d6;
+  --border:rgba(255,255,255,.10);
+  --border2:rgba(255,255,255,.14);
+  --accent:#62a0ff;
+  --accent2:#9bffd6;
+  --danger:#ff6b6b;
+  --warn:#ffd166;
+  --ok:#2ce6a6;
+  --shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  background: radial-gradient(1000px 600px at 10% 0%, rgba(98,160,255,.18), transparent 60%),
+              radial-gradient(900px 520px at 90% 10%, rgba(155,255,214,.12), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+h1,h2,h3{margin:0 0 10px 0}
+h1{font-size:22px; letter-spacing:.2px}
+h2{font-size:16px}
+h3{font-size:14px}
+
+.app{max-width:1180px; margin:0 auto; padding:20px 16px 28px}
+
+.header{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  justify-content:space-between;
+  padding:16px 18px;
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border-radius:16px;
+  box-shadow: var(--shadow);
+}
+.subtitle{margin:6px 0 0 0; color:var(--muted); font-size:13px; line-height:1.35}
+.headerActions{display:flex; gap:10px; align-items:center}
+
+.grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+}
+
+.card{
+  padding:14px 14px 16px;
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.025));
+  border-radius:16px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.cardWide{grid-column: 1 / -1}
+
+.muted{color:var(--muted)}
+
+.btn{
+  appearance:none;
+  border:1px solid rgba(98,160,255,.42);
+  background: linear-gradient(180deg, rgba(98,160,255,.22), rgba(98,160,255,.12));
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition: transform .06s ease, border-color .15s ease, background .15s ease;
+  user-select:none;
+}
+.btn:hover{border-color: rgba(98,160,255,.72)}
+.btn:active{transform: translateY(1px)}
+.btnSecondary{
+  border-color: rgba(255,255,255,.18);
+  background: rgba(255,255,255,.05);
+}
+.btnSecondary:hover{border-color: rgba(255,255,255,.30)}
+.btnTertiary{
+  border-color: rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  padding:8px 10px;
+  border-radius:10px;
+  font-weight:700;
+}
+.btnDanger{
+  border-color: rgba(255,107,107,.55);
+  background: rgba(255,107,107,.12);
+}
+.btnDanger:hover{border-color: rgba(255,107,107,.80)}
+
+.field{display:flex; flex-direction:column; gap:6px; min-width: 0}
+.field > span{font-size:12px; color:var(--muted)}
+input, select{
+  width:100%;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(12,22,43,.65);
+  color:var(--text);
+  padding:10px 10px;
+  border-radius:12px;
+  outline:none;
+}
+input:focus, select:focus{border-color: rgba(98,160,255,.70)}
+
+.formRow{display:flex; gap:10px; align-items:flex-end}
+.formRow .field{flex:1}
+.formGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr 140px auto;
+  gap:10px;
+  align-items:end;
+}
+
+.chips{margin-top:12px}
+.chipsHeader{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.chipsList{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 10px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  border-radius:999px;
+  font-weight:700;
+  font-size:12px;
+}
+.chip button{
+  border:none;
+  background: transparent;
+  color: rgba(255,255,255,.75);
+  cursor:pointer;
+  padding:0 2px;
+  font-size:14px;
+  line-height:1;
+}
+.chip button:hover{color: var(--danger)}
+
+.tableWrap{margin-top:12px; overflow:hidden; border-radius:14px; border:1px solid var(--border)}
+.tableHeader{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 12px;
+  background: rgba(255,255,255,.03);
+  border-bottom:1px solid var(--border);
+}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  background: rgba(12,22,43,.55);
+}
+.table th, .table td{
+  padding:10px 10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  text-align:left;
+  font-size:13px;
+  vertical-align:middle;
+}
+.table th{color: rgba(255,255,255,.88); font-size:12px; letter-spacing:.2px; text-transform:uppercase}
+.table tr:last-child td{border-bottom:none}
+.table td.actions{width:1%}
+
+.iconBtn{
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.03);
+  color: rgba(255,255,255,.85);
+  border-radius:10px;
+  padding:7px 9px;
+  cursor:pointer;
+  font-weight:800;
+}
+.iconBtn:hover{border-color: rgba(255,255,255,.28)}
+.iconBtn.danger:hover{border-color: rgba(255,107,107,.70); color: var(--danger)}
+
+.vizHeader{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.runRow{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap}
+.runRow .field{min-width:180px}
+
+.resultRow{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+.resultCard{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius:14px;
+  overflow:hidden;
+}
+.resultTitle{
+  padding:10px 12px;
+  border-bottom:1px solid var(--border);
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.2px;
+  text-transform:uppercase;
+  color: rgba(255,255,255,.88);
+}
+.resultText{padding:12px; min-height:44px; line-height:1.35}
+
+.tableMiniWrap{max-height: 160px; overflow:auto}
+.tableMini th, .tableMini td{padding:8px 10px; font-size:12.5px}
+
+.vizWrap{margin-top:12px}
+.graph{
+  width:100%;
+  height:auto;
+  border-radius:16px;
+  border:1px solid var(--border);
+  display:block;
+  background: transparent;
+}
+.graphBg{
+  fill: rgba(12,22,43,.45);
+  stroke: rgba(255,255,255,.10);
+  stroke-width:1;
+}
+
+.edgeLine{
+  stroke: rgba(255,255,255,.30);
+  stroke-width: 2.2;
+  marker-end: url(#arrow);
+}
+.edgeLine.shortest{
+  stroke: rgba(98,160,255,.95);
+  stroke-width: 4;
+}
+.edgeLabel{
+  fill: rgba(255,255,255,.85);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: rgba(0,0,0,.6);
+  stroke-width: 3px;
+}
+.arrow{fill: rgba(255,255,255,.35)}
+.edgeLine.shortest + .edgeLabel{fill: rgba(155,255,214,.95)}
+
+.node{
+  cursor: grab;
+}
+.node:active{cursor: grabbing}
+.nodeCircle{
+  fill: rgba(255,255,255,.06);
+  stroke: rgba(255,255,255,.22);
+  stroke-width: 2;
+}
+.nodeCircle.selected{
+  stroke: rgba(98,160,255,.95);
+  stroke-width: 4;
+}
+.nodeCircle.onPath{
+  stroke: rgba(155,255,214,.95);
+  stroke-width: 4;
+}
+.nodeText{
+  fill: rgba(255,255,255,.92);
+  font-weight: 900;
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.hint{margin-top:8px; font-size:12px}
+
+.footer{
+  margin-top:14px;
+  text-align:center;
+  font-size:12px;
+  opacity:.95;
+}
+
+@media (max-width: 980px){
+  .grid{grid-template-columns: 1fr}
+  .formGrid{grid-template-columns: 1fr 1fr 130px auto}
+  .resultRow{grid-template-columns: 1fr}
+}
+
+@media (max-width: 520px){
+  .formRow{flex-direction:column; align-items:stretch}
+  .formGrid{grid-template-columns: 1fr; }
+  .runRow .field{min-width: 0; flex: 1}
+}

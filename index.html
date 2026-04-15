@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Dijkstra</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Simulador del algoritmo de Dijkstra</h1>
+          <p class="subtitle">
+            Agrega nodos, conecta con pesos, calcula la ruta óptima y visualiza la tabla de conexiones.
+          </p>
+        </div>
+        <div class="headerActions">
+          <button id="resetBtn" class="btn btnSecondary" type="button">Reiniciar</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>1) Nodos</h2>
+          <form id="addNodeForm" class="formRow" autocomplete="off">
+            <label class="field">
+              <span>Nombre/ID</span>
+              <input id="nodeIdInput" placeholder="Ej: A" required />
+            </label>
+            <button class="btn" type="submit">Agregar nodo</button>
+          </form>
+          <div class="chips">
+            <div class="chipsHeader">
+              <span class="muted">Nodos actuales</span>
+              <button id="autoLayoutBtn" class="btn btnTertiary" type="button">Reubicar</button>
+            </div>
+            <div id="nodesChips" class="chipsList" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2) Conexiones (aristas dirigidas)</h2>
+          <form id="addEdgeForm" class="formGrid" autocomplete="off">
+            <label class="field">
+              <span>Origen</span>
+              <select id="edgeFromSelect" required></select>
+            </label>
+            <label class="field">
+              <span>Destino</span>
+              <select id="edgeToSelect" required></select>
+            </label>
+            <label class="field">
+              <span>Peso</span>
+              <input id="edgeWeightInput" type="number" min="0" step="1" value="1" required />
+            </label>
+            <button class="btn" type="submit">Agregar conexión</button>
+          </form>
+
+          <div class="tableWrap">
+            <div class="tableHeader">
+              <h3>Tabla de conexiones</h3>
+              <span id="edgeCount" class="muted"></span>
+            </div>
+            <table class="table" aria-label="Tabla de conexiones">
+              <thead>
+                <tr>
+                  <th>Origen</th>
+                  <th>Destino</th>
+                  <th>Peso</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="edgesTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card cardWide">
+          <div class="vizHeader">
+            <div>
+              <h2>3) Ruta óptima (Dijkstra)</h2>
+              <p class="muted">Selecciona origen y destino, ejecuta y se resaltará la ruta en el gráfico.</p>
+            </div>
+            <form id="runForm" class="runRow" autocomplete="off">
+              <label class="field">
+                <span>Origen</span>
+                <select id="runFromSelect" required></select>
+              </label>
+              <label class="field">
+                <span>Destino</span>
+                <select id="runToSelect" required></select>
+              </label>
+              <button class="btn" type="submit">Calcular ruta</button>
+            </form>
+          </div>
+
+          <div class="resultRow">
+            <div class="resultCard">
+              <div class="resultTitle">Resultado</div>
+              <div id="resultText" class="resultText muted">Aún no se ha calculado ninguna ruta.</div>
+            </div>
+            <div class="resultCard">
+              <div class="resultTitle">Distancias desde el origen</div>
+              <div class="tableMiniWrap">
+                <table class="table tableMini" aria-label="Distancias desde el origen">
+                  <thead>
+                    <tr>
+                      <th>Nodo</th>
+                      <th>Distancia</th>
+                      <th>Previo</th>
+                    </tr>
+                  </thead>
+                  <tbody id="distTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="vizWrap">
+            <svg id="graphSvg" class="graph" viewBox="0 0 900 460" role="img" aria-label="Grafo">
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                  <path d="M0,0 L10,3 L0,6 Z" class="arrow" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="900" height="460" rx="16" class="graphBg"></rect>
+              <g id="edgesLayer"></g>
+              <g id="nodesLayer"></g>
+            </svg>
+            <div class="hint muted">
+              Tip: si arrastras un nodo en el gráfico, se queda en esa posición.
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer muted">
+        Hecho con HTML/CSS/JS. Dijkstra calcula rutas con pesos no negativos.
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
